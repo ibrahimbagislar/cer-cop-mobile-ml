@@ -1,18 +1,18 @@
-# Model Egitim Kodu
+# Model Eğitim Kodu
 
-Bu klasorde CER-COP projesinde kullanilan siniflandirma modelinin egitim akisi bulunur.
+Bu klasörde ÇER-ÇÖP projesinde kullanılan sınıflandırma modelinin eğitim akışı bulunur.
 
-`MakineOgrenmesiModelEgitimi_CodeOnly.ipynb` dosyasi ciktilari temizlenmis bir notebook'tur. Ham veri seti ve egitilmis model dosyalari repoya eklenmedigi icin notebook'u calistirmadan once veri yolu ayarlari kendi bilgisayariniza veya Google Drive yapiniza gore guncellenmelidir.
+`MakineOgrenmesiModelEgitimi_CodeOnly.ipynb` dosyası çıktıları temizlenmiş bir notebook'tur. Ham veri seti ve eğitilmiş model dosyaları repoya eklenmediği için notebook'u çalıştırmadan önce veri yolu ayarları kendi bilgisayarınıza veya Google Drive yapınıza göre güncellenmelidir.
 
-Notebook'un kapsadigi ana bolumler:
+Notebook'un kapsadığı ana bölümler:
 
-- Sinif klasorlerini okuma ve etiketleri standartlastirma
-- Gorsel formatlarini RGB JPEG'e donusturme
-- Tekrar eden gorselleri hash ile eleme
-- Train/validation/test ayrimi
+- Sınıf klasörlerini okuma ve etiketleri standartlaştırma
+- Görsel formatlarını RGB JPEG'e dönüştürme
+- Tekrar eden görselleri hash ile eleme
+- Train/validation/test ayrımı
 - TensorFlow veri pipeline kurulumu
 - MobileNetV3Large ile transfer learning
 - Test metrikleri ve confusion matrix
-- API tarafinda kullanilacak inference modelini kaydetme
+- API tarafında kullanılacak inference modelini kaydetme
 
-Veri seti yaklasik olarak her siniftan 1500 gorsel olacak sekilde hazirlanmistir. Siniflar `cam_geri_donusum`, `cop_konteyniri` ve `cop_kutusu` olarak kullanilmistir.
+Veri seti yaklaşık olarak her sınıftan 1500 görsel olacak şekilde hazırlanmıştır. Sınıflar `cam_geri_donusum`, `cop_konteyniri` ve `cop_kutusu` olarak kullanılmıştır.
