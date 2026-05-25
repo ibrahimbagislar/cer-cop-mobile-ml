@@ -2,7 +2,7 @@
 
 ÇER-ÇÖP, çevredeki atık toplama noktalarını fotoğraf üzerinden sınıflandıran ve bu noktaları harita üzerinde gösteren bir mobil uygulama projesidir. Projede amaç, kullanıcının çektiği veya galeriden seçtiği bir görselden noktanın `cam_geri_donusum`, `cop_konteyniri` veya `cop_kutusu` sınıflarından hangisine ait olduğunu tahmin etmek ve sonucu konum bilgisiyle birlikte haritaya işlemektir.
 
-Bu repo, mobil uygulama kaynak kodunu ve model eğitim sürecini anlatan temizlenmiş eğitim notebook'unu içerir. Veri seti, eğitilmiş model dosyaları, build çıktıları, `node_modules` ve geliştirme sırasında kullanılan başka uygulama klasörleri repoya eklenmemiştir.
+Bu repo, mobil uygulama kaynak kodunu, FastAPI tahmin servisini, eğitilmiş inference modelini ve model eğitim sürecini anlatan temizlenmiş eğitim notebook'unu içerir. Veri seti görselleri, build çıktıları, `node_modules` ve geliştirme sırasında kullanılan başka uygulama klasörleri repoya eklenmemiştir.
 
 ## Projenin Özeti
 
@@ -25,6 +25,20 @@ Görseller farklı açı, uzaklık, ışık ve arka plan koşullarından seçile
 - TensorFlow / Keras
 - MobileNetV3Large tabanlı transfer learning
 - FastAPI tabanlı tahmin ve marker servisi
+
+## Sistem Mimarisi
+
+Proje üç parçadan oluşur:
+
+- Mobil uygulama: Kullanıcıdan fotoğraf, konum ve not alır; sonucu harita üzerinde gösterir.
+- FastAPI servisi: Mobil uygulamadan gelen fotoğrafı modele gönderir, tahmin sonucunu ve marker kaydını üretir.
+- Yapay zeka modeli: `cam_geri_donusum`, `cop_konteyniri` ve `cop_kutusu` sınıfları için görüntü sınıflandırması yapar.
+
+Temel akış şu şekildedir:
+
+```text
+Mobil uygulama -> POST /reports -> FastAPI -> Keras model tahmini -> marker kaydı -> GET /markers
+```
 
 ## Mobil Uygulama
 
@@ -56,6 +70,40 @@ Eğitim sürecinin ana adımları:
 8. En iyi modelin checkpoint olarak kaydedilmesi
 9. Test kümesinde accuracy, precision, recall, F1-score ve confusion matrix ile değerlendirme
 10. Mobil/API kullanımına uygun inference modelinin kaydedilmesi
+
+## API ve Eğitilmiş Model
+
+Tahmin servisi [api/garbage-ai-api](./api/garbage-ai-api) klasöründedir. Bu klasörde FastAPI kodu, bağımlılıklar, sınıf etiketleri ve mobil uygulamanın kullandığı eğitilmiş inference modeli yer alır.
+
+Önemli dosyalar:
+
+- `api/garbage-ai-api/app.py`: FastAPI servis kodu
+- `api/garbage-ai-api/models/garbage_classifier_inference.keras`: Eğitilmiş model
+- `api/garbage-ai-api/models/labels.json`: Sınıf adları
+- `api/garbage-ai-api/requirements.txt`: Python bağımlılıkları
+
+API'yi çalıştırmak için:
+
+```bash
+cd api/garbage-ai-api
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+Servis ayağa kalktıktan sonra Swagger dokümantasyonu:
+
+```text
+http://localhost:8000/docs
+```
+
+API tarafındaki temel endpoint'ler:
+
+- `POST /predict`: Sadece tahmin yapar, marker kaydı oluşturmaz.
+- `POST /reports`: Fotoğraf, konum ve not alır; tahmin yapar ve marker oluşturur.
+- `GET /markers?status=approved`: Mobil uygulamanın haritada gösterdiği markerları döndürür.
+- `GET /health`: Modelin yüklenip yüklenmediğini kontrol eder.
 
 ## API Bağlantısı
 
@@ -96,6 +144,7 @@ npm start
 ```text
 .
 ├── android/                         # Android native proje dosyaları
+├── api/                             # FastAPI tahmin servisi ve inference modeli
 ├── ios/                             # React Native iOS proje dosyaları
 ├── img/                             # Mobil uygulamada kullanılan ikon/görseller
 ├── training/                        # Model eğitim notebook'u
@@ -109,9 +158,10 @@ npm start
 Bu repoda bilerek tutulmayan dosyalar:
 
 - Ham veri seti görselleri
-- Eğitilmiş model dosyaları
 - `node_modules`
 - Android/iOS build çıktıları
+- API çalışma sırasında oluşan `uploads` görselleri
+- API çalışma sırasında oluşan marker JSON kayıtları
 - Geliştirme sırasında aynı klasörde bulunan başka mobil uygulama klasörleri
 - Yerel sunucu IP adresleri ve cihazlara özel ayarlar
 

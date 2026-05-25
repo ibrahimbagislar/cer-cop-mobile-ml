@@ -2,7 +2,7 @@
 
 Bu klasörde ÇER-ÇÖP projesinde kullanılan sınıflandırma modelinin eğitim akışı bulunur.
 
-`MakineOgrenmesiModelEgitimi_CodeOnly.ipynb` dosyası çıktıları temizlenmiş bir notebook'tur. Ham veri seti ve eğitilmiş model dosyaları repoya eklenmediği için notebook'u çalıştırmadan önce veri yolu ayarları kendi bilgisayarınıza veya Google Drive yapınıza göre güncellenmelidir.
+`MakineOgrenmesiModelEgitimi_CodeOnly.ipynb` dosyası çıktıları temizlenmiş bir notebook'tur. Ham veri seti repoya eklenmediği için notebook'u çalıştırmadan önce veri yolu ayarları kendi bilgisayarınıza veya Google Drive yapınıza göre güncellenmelidir. Mobil uygulamanın kullandığı hazır inference modeli ise `api/garbage-ai-api/models` klasöründe yer alır.
 
 Notebook'un kapsadığı ana bölümler:
 

@@ -79,6 +79,19 @@ models/
 *.csv
 *.pkl
 
+# Keep the packaged inference API model in this public demo repo.
+!api/
+!api/garbage-ai-api/
+!api/garbage-ai-api/models/
+!api/garbage-ai-api/models/garbage_classifier_inference.keras
+!api/garbage-ai-api/models/labels.json
+!api/garbage-ai-api/data/
+api/garbage-ai-api/data/*
+!api/garbage-ai-api/data/.gitkeep
+!api/garbage-ai-api/uploads/
+api/garbage-ai-api/uploads/*
+!api/garbage-ai-api/uploads/.gitkeep
+
 # Local scratch projects / notes
 KonveyorAyirmaMobilApp/
 TUBITAK_2209A_CER_COP_Rapor_Taslagi.md
